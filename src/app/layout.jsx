@@ -1,25 +1,22 @@
 import "@fontsource-variable/manrope";
 import "./globals.css";
 import { Toaster } from "sonner";
-import Brand from "@/components/layout/brand";
+import Navbar from "@/components/layout/navbar";
+import Footer from "@/components/layout/footer";
 
 export const metadata = {
-  title: { default: "CareSync | Workspace", template: "%s | CareSync" },
-  description: "Specialist care and consultation booking workspace.",
+  title: { default: "CareSync | Find specialist care", template: "%s | CareSync" },
+  description: "Explore specialists, clinics and consultation options with CareSync.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="mx-auto max-w-6xl px-5 sm:px-10">
-        <header className="flex items-center justify-between border-b border-border py-6">
-          <Brand />
-          <span className="rounded-full border border-border bg-white px-3 py-1.5 text-xs font-semibold text-teal-800">Development</span>
-        </header>
-        <main className="py-10 md:py-14">{children}</main>
-        <footer className="border-t border-border py-6 text-sm text-slate-600">
-          CareSync preview · Use sample data only. This workspace does not provide medical advice.
-        </footer>
+      <body className="flex min-h-dvh flex-col">
+        <a href="#main" className="sr-only focus:not-sr-only focus:bg-white focus:p-4">Skip to content</a>
+        <Navbar />
+        <main id="main" className="shell py-10 md:py-14">{children}</main>
+        <Footer />
         <Toaster richColors />
       </body>
     </html>
