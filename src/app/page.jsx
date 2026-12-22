@@ -1,3 +1,4 @@
+import ControlPreview from "@/components/starter/control-preview";
 import ApiStatus from "@/components/starter/api-status";
 import Directory from "@/components/starter/directory";
 
@@ -11,6 +12,7 @@ export default function HomePage() {
           <p className="mt-4 max-w-md leading-7 text-slate-600">
             Check the server connection and explore the planned pages. These previews use no patient data.
           </p>
+          <ControlPreview />
         </div>
         <ApiStatus />
       </div>

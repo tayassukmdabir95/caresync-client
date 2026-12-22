@@ -1,3 +1,4 @@
+import "@fontsource-variable/manrope";
 import "./globals.css";
 import { Toaster } from "sonner";
 import Brand from "@/components/layout/brand";

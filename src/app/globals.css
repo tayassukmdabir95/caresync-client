@@ -9,14 +9,14 @@
   --radius-lg: var(--radius);
 }
 :root {
-  --background: #f5f8f6;
-  --foreground: #132f31;
+  --background: #f7faf9;
+  --foreground: #112e31;
   --primary: #00695f;
   --primary-foreground: #ffffff;
   --border: #dce6e2;
   --radius: 0.8rem;
 }
-body { background: var(--background); color: var(--foreground); font-family: Arial, sans-serif; }
+body { background: var(--background); color: var(--foreground); font-family: "Manrope Variable", Arial, sans-serif; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid #159489; outline-offset: 4px; }
 .monitor {
@@ -24,4 +24,19 @@ button { cursor: pointer; }
   background-image: radial-gradient(circle at 90% 70%, #075851, transparent 60%),
     radial-gradient(#ffffff21 1px, transparent 1px);
   background-size: auto, 15px 15px;
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:disabled { cursor: not-allowed; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(5 35 37 / 54%); backdrop-filter: blur(4px); }
+  ::selection { color: #103635; background: #cef5c6; }
+}
+@layer components {
+  .shell { width: min(100% - 2.5rem, 75rem); margin-inline: auto; }
+  .field-control {
+    @apply block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-medium text-foreground placeholder:text-slate-500 focus:border-primary aria-invalid:border-rose-700;
+  }
 }
