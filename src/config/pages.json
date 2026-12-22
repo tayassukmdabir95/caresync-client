@@ -1,0 +1,144 @@
+{
+  "Public": [
+    {
+      "href": "/doctors",
+      "title": "Find specialists"
+    },
+    {
+      "href": "/doctors/sample",
+      "title": "Specialist profile"
+    },
+    {
+      "href": "/departments",
+      "title": "Clinics & departments"
+    },
+    {
+      "href": "/clinics/sample",
+      "title": "Clinic profile"
+    },
+    {
+      "href": "/how-it-works",
+      "title": "How it works"
+    },
+    {
+      "href": "/about",
+      "title": "About CareSync"
+    },
+    {
+      "href": "/contact",
+      "title": "Contact support"
+    },
+    {
+      "href": "/ai-assistant",
+      "title": "AI health assistant"
+    }
+  ],
+  "Account": [
+    {
+      "href": "/login",
+      "title": "Sign in"
+    },
+    {
+      "href": "/register",
+      "title": "Create an account"
+    },
+    {
+      "href": "/profile",
+      "title": "Profile settings"
+    },
+    {
+      "href": "/book/sample",
+      "title": "Book a slot"
+    },
+    {
+      "href": "/payment/success",
+      "title": "Payment received"
+    },
+    {
+      "href": "/payment/fail",
+      "title": "Payment failed"
+    },
+    {
+      "href": "/payment/cancel",
+      "title": "Payment cancelled"
+    }
+  ],
+  "Patient": [
+    {
+      "href": "/dashboard/patient",
+      "title": "Patient overview"
+    },
+    {
+      "href": "/dashboard/patient/appointments",
+      "title": "My appointments"
+    },
+    {
+      "href": "/dashboard/patient/appointments/sample",
+      "title": "Visit details"
+    },
+    {
+      "href": "/dashboard/patient/payments",
+      "title": "Payment history"
+    },
+    {
+      "href": "/dashboard/patient/favorites",
+      "title": "Saved specialists"
+    }
+  ],
+  "Operator": [
+    {
+      "href": "/dashboard/operator",
+      "title": "Operator overview"
+    },
+    {
+      "href": "/dashboard/operator/profile",
+      "title": "Professional profile"
+    },
+    {
+      "href": "/dashboard/operator/slots",
+      "title": "Schedule & slots"
+    },
+    {
+      "href": "/dashboard/operator/queue",
+      "title": "Patient queue"
+    },
+    {
+      "href": "/dashboard/operator/queue/sample",
+      "title": "Consultation workspace"
+    },
+    {
+      "href": "/dashboard/operator/analytics",
+      "title": "Earnings & feedback"
+    }
+  ],
+  "Admin": [
+    {
+      "href": "/dashboard/admin",
+      "title": "Platform overview"
+    },
+    {
+      "href": "/dashboard/admin/doctors",
+      "title": "Doctor verification"
+    },
+    {
+      "href": "/dashboard/admin/users",
+      "title": "User management"
+    },
+    {
+      "href": "/dashboard/admin/departments",
+      "title": "Manage departments"
+    },
+    {
+      "href": "/dashboard/admin/appointments",
+      "title": "All appointments"
+    },
+    {
+      "href": "/dashboard/admin/transactions",
+      "title": "Transaction audit"
+    },
+    {
+      "href": "/dashboard/admin/tickets",
+      "title": "Support tickets"
+    }
+  ]
+}
