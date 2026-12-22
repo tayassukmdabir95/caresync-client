@@ -53,5 +53,5 @@ export default function SessionProvider({ children }) {
     router.replace("/login");
     router.refresh();
   }
-  return <Session.Provider value={{ user, login, logout }}>{children}</Session.Provider>;
+  return <Session.Provider value={{ user, login, logout, refresh }}>{children}</Session.Provider>;
 }
