@@ -1,3 +1,4 @@
+import SessionProvider from "@/providers/session";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 import { Toaster } from "sonner";
@@ -14,9 +15,11 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:bg-white focus:p-4">Skip to content</a>
+        <SessionProvider>
         <Navbar />
         <main id="main" className="shell py-10 md:py-14">{children}</main>
         <Footer />
+        </SessionProvider>
         <Toaster richColors />
       </body>
     </html>

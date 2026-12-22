@@ -7,6 +7,6 @@ export async function api(path, options = {}) {
     ...options,
   });
   const body = await response.json();
-  if (!response.ok) throw new Error(body.message || "Request failed");
+  if (!response.ok) throw Object.assign(new Error(body.message || "Request failed"), { status: response.status });
   return body;
 }
