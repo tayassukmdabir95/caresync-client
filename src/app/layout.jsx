@@ -1,3 +1,4 @@
+import { GoogleNotice } from "@/components/auth/google";
 import SessionProvider from "@/providers/session";
 import "@fontsource-variable/manrope";
 import "./globals.css";
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
         <Footer />
         </SessionProvider>
         <Toaster richColors />
+        <GoogleNotice />
       </body>
     </html>
   );

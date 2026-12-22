@@ -1,4 +1,5 @@
 "use client";
+import { GoogleButton } from "@/components/auth/google";
 import Link from "next/link";
 import { useState } from "react";
 import AuthFrame from "@/components/auth/auth-frame";
@@ -36,6 +37,7 @@ export default function Login() {
         {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
         <Button disabled={busy} className="min-h-12">{busy ? "Signing in…" : "Sign in"}</Button>
       </form>
+      <GoogleButton />
       <p className="mt-6 text-center text-sm">New to CareSync? <Link href="/register" className="font-bold text-primary">Create an account</Link></p>
     </AuthFrame>
   );

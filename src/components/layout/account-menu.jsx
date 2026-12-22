@@ -1,4 +1,5 @@
 "use client";
+import { LinkGoogle } from "@/components/auth/google";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, LogOut } from "lucide-react";
 import Image from "next/image";
@@ -45,6 +46,7 @@ export default function AccountMenu() {
         <p className="truncate p-2 font-bold sm:hidden">{user.name} · {user.role}</p>
         {[[base,"Dashboard"], [base + "/" + slug,title], ["/profile","Profile settings"]].map(([href,label]) =>
           <Link key={href} href={href} className="rounded-lg p-3 hover:bg-teal-50" onClick={() => { menu.current.open = false; }}>{label}</Link>)}
+        <LinkGoogle />
         <button className="flex items-center gap-2 border-t border-border p-3 text-rose-700" onClick={logout}><LogOut size={15} /> Logout</button>
       </div>
     </details>
