@@ -13,8 +13,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
+        <script dangerouslySetInnerHTML={{__html:"try{var applyTheme=function(){document.documentElement.dataset.theme=localStorage.getItem('caresync-theme')==='dark'?'dark':'light'};applyTheme();window.addEventListener('storage',applyTheme)}catch(e){}"}} />
         <a href="#main" className="sr-only focus:not-sr-only focus:bg-white focus:p-4">Skip to content</a>
         <SessionProvider>
         <Navbar />

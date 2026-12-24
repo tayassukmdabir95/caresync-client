@@ -40,3 +40,30 @@ button { cursor: pointer; }
     @apply block min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-medium text-foreground placeholder:text-slate-500 focus:border-primary aria-invalid:border-rose-700;
   }
 }
+
+/* Theme-specific surfaces keep white-on-teal actions and existing status colors legible. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0e211f;
+  --foreground: #e7f3ef;
+  --primary: #176e64;
+  --border: #34524d;
+}
+[data-theme="dark"] .bg-white, [data-theme="dark"] .field-control { background-color: #182f2c; }
+[data-theme="dark"] .bg-slate-50, [data-theme="dark"] .bg-slate-100 { background-color: #243b38; }
+[data-theme="dark"] .bg-teal-50, [data-theme="dark"] .bg-teal-100 { background-color: #23453d; }
+[data-theme="dark"] .text-primary { color: #89dfc9; }
+[data-theme="dark"] :is(.text-slate-500,.text-slate-600,.text-slate-700,.text-slate-800) { color: #b8ccc6; }
+[data-theme="dark"] :is(.text-rose-700,.text-rose-800,.text-rose-900) { color: #ffb5c0; }
+[data-theme="dark"] :is(.bg-rose-50,.bg-rose-100) { background-color: #482d35; }
+[data-theme="dark"] :is(.bg-amber-50,.bg-amber-100) { background-color: #493e20; }
+[data-theme="dark"] .text-amber-900 { color: #f8d88f; }
+[data-theme="dark"] .bg-emerald-100 { background-color: #224438; }
+[data-theme="dark"] .text-emerald-900 { color: #b3eacf; }
+[data-theme="dark"] :is(.text-teal-800,.text-teal-950):not(.bg-lime-200) { color: #b8e5da; }
+[data-theme="dark"] :is(.hover\:bg-teal-50:hover,.hover\:bg-white:hover) { background-color: #2a4b44; }
+[data-theme="dark"] :is(.border-slate-300,.field-control) { border-color: #54716a; }
+[data-theme="dark"] :is(.bg-\[\#e5f1eb\],.bg-\[\#e4f2eb\],.bg-\[\#f4f8f7\],.bg-\[\#eaf5f0\],.bg-\[\#e6f4ec\],.bg-\[\#e3f2e9\],.bg-\[\#e2f1ec\],.bg-\[\#d9efea\],.bg-\[\#d8f1e8\],.bg-\[\#d8eee6\]) { background-color: #23453d; }
+[data-theme="dark"] :is(.bg-\[\#fff1ed\],.bg-\[\#f8f0d5\],.bg-\[\#e5ecfa\]) { background-color: #243b38; }
+[data-theme="dark"] :is(.text-\[\#645424\],.text-\[\#435b8a\],.text-\[\#103b38\],.text-\[\#0c3e3c\],.text-\[\#0b302f\]) { color: #c3e8df; }
+[data-theme="dark"] .bg-lime-200 { color: #133b2f; }

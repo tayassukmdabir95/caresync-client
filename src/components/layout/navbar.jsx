@@ -1,5 +1,6 @@
 "use client";
 
+import ThemeToggle from "./theme-toggle";
 import AccountMenu from "./account-menu";
 import { useSession } from "@/providers/session";
 import Link from "next/link";
@@ -41,7 +42,7 @@ export default function Navbar() {
       <div className="shell flex min-h-20 items-center justify-between gap-3">
         <Brand />
         <nav aria-label="Main" className="hidden items-center gap-6 xl:flex"><NavLinks /></nav>
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-2 sm:gap-4"><ThemeToggle/>
           {user ? <AccountMenu key={user.id} /> : user === undefined ? <span className="w-12" /> : <>
           <Link href="/login" className="hidden text-sm font-bold hover:text-primary sm:block">Login</Link>
           <Button asChild className="min-h-10 max-[360px]:hidden"><Link href="/register">Register</Link></Button>
