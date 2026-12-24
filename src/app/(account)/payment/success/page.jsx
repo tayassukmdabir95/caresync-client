@@ -1,13 +1,3 @@
-import PagePreview from "@/components/starter/page-preview";
-
-export const metadata = { title: "Payment received" };
-
-export default function Page() {
-  return (
-    <PagePreview
-      section="Account"
-      title="Payment received"
-      description="Check the verified transaction before confirming the booking."
-    />
-  );
-}
+import PaymentResult from "@/components/booking/payment-result";
+export const metadata={title:"Payment status"};
+export default async function Page({searchParams}){const {tranId}=await searchParams;return <PaymentResult kind="success" tranId={typeof tranId==="string"?tranId:""}/>}

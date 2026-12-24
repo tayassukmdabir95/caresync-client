@@ -1,13 +1,3 @@
-import PagePreview from "@/components/starter/page-preview";
-
-export const metadata = { title: "Payment failed" };
-
-export default function Page() {
-  return (
-    <PagePreview
-      section="Account"
-      title="Payment failed"
-      description="Review a failed payment and retry checkout."
-    />
-  );
-}
+import PaymentResult from "@/components/booking/payment-result";
+export const metadata={title:"Payment status"};
+export default async function Page({searchParams}){const {tranId}=await searchParams;return <PaymentResult kind="fail" tranId={typeof tranId==="string"?tranId:""}/>}
