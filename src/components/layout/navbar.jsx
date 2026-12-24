@@ -39,13 +39,13 @@ export default function Navbar() {
   }
   return (
     <header onKeyDown={dismiss} className="border-b border-border bg-white">
-      <div className="shell flex min-h-20 items-center justify-between gap-3">
+      <div className="shell flex min-h-20 items-center justify-between gap-2">
         <Brand />
         <nav aria-label="Main" className="hidden items-center gap-6 xl:flex"><NavLinks /></nav>
         <div className="flex items-center gap-2 sm:gap-4"><ThemeToggle/>
           {user ? <AccountMenu key={user.id} /> : user === undefined ? <span className="w-12" /> : <>
           <Link href="/login" className="hidden text-sm font-bold hover:text-primary sm:block">Login</Link>
-          <Button asChild className="min-h-10 max-[360px]:hidden"><Link href="/register">Register</Link></Button>
+          <Button asChild className="min-h-10 max-[480px]:hidden"><Link href="/register">Register</Link></Button>
           </>}
           <button ref={toggle} type="button" aria-expanded={open} aria-controls="mobile-menu"
             aria-label={open ? "Close navigation" : "Open navigation"}
@@ -57,7 +57,7 @@ export default function Navbar() {
       <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="shell pb-4 xl:hidden">
         <NavLinks close={() => setOpen(false)} />
         {user === null && <>
-        <Link href="/register" onClick={() => setOpen(false)} className="block px-3 py-3 text-sm font-bold min-[360px]:hidden">Register</Link>
+        <Link href="/register" onClick={() => setOpen(false)} className="block px-3 py-3 text-sm font-bold min-[481px]:hidden">Register</Link>
         <Link href="/login" onClick={() => setOpen(false)}
           className="block rounded-full bg-primary py-3 text-center text-sm font-bold text-white sm:hidden">Login</Link>
         </>}

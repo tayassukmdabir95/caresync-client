@@ -24,7 +24,7 @@ export default function DashboardLayout({ children }) {
         <h1 className="my-3 truncate text-xl font-bold">{user.name}</h1>
         {role === "operator" && user.verificationStatus === "pending" &&
           <p className="mb-4 text-sm text-teal-100">Verification pending</p>}
-        <nav aria-label="Dashboard" className="grid gap-1">
+        <nav aria-label="Dashboard" className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
           {links.filter(link => !link.href.endsWith("/sample")).map(({ href, title }) =>
             <Link key={href} href={href} prefetch={false} aria-current={path === href ? "page" : undefined}
               className={cn("rounded-xl p-3 text-sm font-semibold", path === href ? "bg-lime-200 text-teal-950" : "hover:bg-white/10")}>

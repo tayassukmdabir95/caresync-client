@@ -67,3 +67,9 @@ button { cursor: pointer; }
 [data-theme="dark"] :is(.bg-\[\#fff1ed\],.bg-\[\#f8f0d5\],.bg-\[\#e5ecfa\]) { background-color: #243b38; }
 [data-theme="dark"] :is(.text-\[\#645424\],.text-\[\#435b8a\],.text-\[\#103b38\],.text-\[\#0c3e3c\],.text-\[\#0b302f\]) { color: #c3e8df; }
 [data-theme="dark"] .bg-lime-200 { color: #133b2f; }
+@media(max-width: 480px) {
+  .shell { width: calc(100% - 2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
