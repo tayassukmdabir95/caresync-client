@@ -1,13 +1,2 @@
-import PagePreview from "@/components/starter/page-preview";
-
-export const metadata = { title: "Specialist profile" };
-
-export default function Page() {
-  return (
-    <PagePreview
-      section="Public"
-      title="Specialist profile"
-      description="Check verification, clinics, fees and available slots."
-    />
-  );
-}
+import ProfilePreview from "@/components/doctors/profile-preview";
+export default async function Doctor({params}){const {id}=await params;return <ProfilePreview key={id} id={id}/>}
