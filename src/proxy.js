@@ -3,12 +3,13 @@ import { apiUrl } from "./lib/api";
 
 export async function proxy(request) {
   const redirect = (path) => NextResponse.redirect(new URL(path, request.url));
+  const serverApi = process.env.API_SERVER_URL ? process.env.API_SERVER_URL.replace(/\/$/,"") + "/api" : apiUrl;
   const token = request.cookies.get("accessToken")?.value;
   if (!token) return redirect("/login");
   try {
-    const response = await fetch(apiUrl + "/auth/me", {
+    const response = await fetch(serverApi + "/auth/me", {
       headers: { Cookie: "accessToken=" + encodeURIComponent(token) },
-      cache: "no-store", redirect: "error", signal: AbortSignal.timeout(7000),
+      cache: "no-store", redirect: "error", signal: AbortSignal.timeout(12000),
     });
     if (response.status === 401 || response.status === 403) return redirect("/login");
     if (!response.ok) throw new Error("Session check unavailable");
