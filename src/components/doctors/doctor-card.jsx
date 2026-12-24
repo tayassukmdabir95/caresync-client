@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {ArrowUpRight,MapPin,Star,ShieldCheck} from "lucide-react";
 
-export default function DoctorCard({doctor:d}){
+export default function DoctorCard({doctor:d,booking=false}){
  const [failed,setFailed]=useState(false);
  const initials=(d.name||"Specialist").split(/\s+/).slice(0,2).map(x=>x[0]).join("");
  return <article className="flex h-full flex-col rounded-3xl border border-border bg-white p-5 transition hover:border-teal-400 hover:shadow-md">
@@ -16,5 +16,6 @@ export default function DoctorCard({doctor:d}){
   <p className="mt-2 flex items-start gap-1.5 text-sm"><MapPin size={15} className="mt-0.5 shrink-0 text-primary"/><span>{d.clinic}, {d.city}</span></p>
   <p className="mt-2 flex items-center gap-1.5 text-sm">{d.ratingAverage!=null?<><Star size={16} className="fill-amber-400 text-amber-500"/><strong>{Number(d.ratingAverage).toFixed(1)}</strong> ({d.ratingCount})</>:<span className="text-slate-500">No reviews yet</span>}</p>
   <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4"><div><p className="text-xs text-slate-500">Consultation</p><p className="text-lg font-extrabold">৳{Number(d.fee).toLocaleString("en-BD")}</p></div><Link href={"/doctors/"+d.id} className="flex items-center gap-1 rounded-full bg-primary px-3 py-2.5 text-sm font-bold text-white hover:bg-teal-900">View profile <ArrowUpRight size={15}/></Link></div>
+  {booking&&<Link href={"/book/"+d.id} className="mt-3 block rounded-xl border border-primary px-3 py-2.5 text-center text-sm font-bold text-primary hover:bg-teal-50">Book consultation</Link>}
  </article>;
 }
