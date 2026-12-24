@@ -1,13 +1,3 @@
-import PagePreview from "@/components/starter/page-preview";
-
-export const metadata = { title: "Clinic profile" };
-
-export default function Page() {
-  return (
-    <PagePreview
-      section="Public"
-      title="Clinic profile"
-      description="Explore the specialists and services at a clinic."
-    />
-  );
-}
+import CatalogDetail from "@/components/home/catalog-detail";
+export const metadata={title:"Clinic profile"};
+export default async function Page({params}){const {id}=await params;return <CatalogDetail key={id} id={id} kind="clinics"/>}
