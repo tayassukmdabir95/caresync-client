@@ -1,13 +1,16 @@
-import PagePreview from "@/components/starter/page-preview";
-
-export const metadata = { title: "AI health assistant" };
-
-export default function Page() {
-  return (
-    <PagePreview
-      section="Public"
-      title="AI health assistant"
-      description="Get initial guidance and suggested departments with safety notices."
-    />
-  );
+"use client";
+import {useState} from "react";
+import {Sparkles,Send,ShieldAlert,Stethoscope} from "lucide-react";
+import Link from "next/link";
+import {useSession} from "@/providers/session";
+import {api} from "@/lib/api";
+import {jsonOptions} from "@/lib/files";
+import {Button} from "@/components/ui/button";
+import {Field} from "@/components/ui/field";
+export default function Page(){
+ const {user}=useSession();
+ const [question,setQuestion]=useState(""),[consent,setConsent]=useState(false),[messages,setMessages]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ async function send(e){e.preventDefault();if(busy||!consent||question.trim().length<3)return;const q=question.trim();setBusy(true);setError("");try{const answer=await api("/assistant/chat",jsonOptions("POST",{question:q,consent}));setMessages(m=>[...m.slice(-9),{q,answer}]);setQuestion("")}catch(e){setError(e.message)}finally{setBusy(false)}}
+ return <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_19rem]"><section className="space-y-5"><header className="monitor rounded-3xl p-7 text-white"><Sparkles aria-hidden="true" className="mb-4 text-lime-200" size={30}/><h1 className="text-3xl font-extrabold md:text-4xl">Find the right care</h1><p className="mt-3 max-w-xl text-teal-100">Describe a non-urgent concern to explore possible departments and verified specialists.</p></header><section className="rounded-3xl border bg-white p-5 sm:p-7"><div className="flex items-center justify-between gap-2"><h2 className="text-xl font-extrabold">CareSync assistant</h2><Button type="button" disabled={busy||messages.length===0} onClick={()=>{setMessages([]);setError("");setQuestion("")}}>Clear chat</Button></div><div aria-live="polite" className="mt-5 grid gap-4"><div className="rounded-2xl border bg-teal-50 p-4 text-sm leading-relaxed">Hello! I can help you explore the specialist directory. For this educational demo, use fictional or non-identifying information only.</div>{messages.map(({q,answer},i)=><div key={i} className="grid gap-3"><div className="ml-8 justify-self-end rounded-2xl bg-primary p-4 text-sm text-white whitespace-pre-wrap break-words">{q}</div><article className={"rounded-2xl border p-4 text-sm leading-relaxed "+(answer.kind==="urgent"?"border-rose-300 bg-rose-50":"bg-slate-50")}><p className="font-bold text-primary">CareSync assistant</p><p className="my-2">{answer.message}</p>{answer.department&&<Link className="font-bold text-primary underline" href={"/departments/"+answer.department.slug}>Explore {answer.department.name}</Link>}{answer.specialists?.map(d=><Link key={d.id} className="mt-3 flex items-center gap-3 rounded-xl border bg-white p-3 hover:border-primary" href={"/doctors/"+d.id}><Stethoscope size={20} className="shrink-0 text-primary"/><span className="min-w-0 break-words"><strong>{d.name}{d.isDemo?" (demo)":""}</strong><span className="block text-xs">{d.clinic} · ৳{d.fee}</span></span></Link>)}{answer.kind==="department"&&!answer.specialists?.length&&<p className="mt-2">No verified specialists currently listed in this department.</p>}</article></div>)}{busy&&<p role="status" className="text-sm">Finding relevant departments…</p>}</div>
+ {user===undefined?<p role="status" className="mt-4">Checking session…</p>:user?.role==="patient"?<form onSubmit={send} className="mt-5 space-y-4"><Field as="textarea" rows={3} maxLength={600} label="Your question" placeholder="Example: Fictional skin irritation, which department should I explore?" value={question} onChange={e=>setQuestion(e.target.value)} required disabled={busy}/><p className="text-xs text-slate-600">{question.length}/600 characters · Questions are sent to Gemini and are not stored by CareSync. Do not enter names, contact details, reports or other sensitive information.</p><label className="flex items-start gap-2 text-sm"><input className="mt-1 accent-teal-700" type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)} required/>I understand and agree to send only fictional or non-identifying information to Gemini.</label>{error&&<p role="alert" className="text-rose-700">{error}</p>}<Button disabled={busy||!consent||question.trim().length<3}><Send size={16}/>Send question</Button></form>:<div className="mt-5 rounded-xl border p-4 text-sm">{user?"The assistant is available to patient accounts.":<><Link className="font-bold text-primary underline" href="/login">Sign in as a patient</Link> to use the assistant.</>}</div>}</section></section><aside className="space-y-4"><div className="rounded-3xl border bg-white p-5"><ShieldAlert className="mb-3 text-primary"/><h2 className="text-xl font-extrabold">Safety first</h2><p className="mt-3 text-sm leading-relaxed text-slate-600">AI is not a medical professional and cannot diagnose, prescribe or rule out emergencies. If symptoms are severe, sudden or worsening, seek urgent medical care rather than waiting here.</p></div><div className="rounded-3xl border bg-white p-5"><h2 className="font-extrabold">Browse without AI</h2><p className="my-3 text-sm text-slate-600">You can explore departments and specialists directly.</p><Button asChild><Link href="/doctors">Find specialists</Link></Button></div></aside></div>
 }
