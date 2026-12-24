@@ -1,13 +1,25 @@
-import PagePreview from "@/components/starter/page-preview";
-
-export const metadata = { title: "Consultation workspace" };
-
-export default function Page() {
-  return (
-    <PagePreview
-      section="Operator"
-      title="Consultation workspace"
-      description="Review symptoms, issue prescriptions and attach notes."
-    />
-  );
+"use client";
+import {use,useCallback,useEffect,useState} from "react";
+import Link from "next/link";
+import {toast} from "sonner";
+import {api} from "@/lib/api";
+import {jsonOptions} from "@/lib/files";
+import {Button} from "@/components/ui/button";
+import {Field} from "@/components/ui/field";
+import {Dialog} from "@/components/ui/dialog";
+import {niceDate,modes} from "@/components/booking/time";
+export default function Page({params}){
+ const {id}=use(params),[visit,setVisit]=useState(null),[form,setForm]=useState({privateNotes:"",sharedNotes:"",prescription:"",meetingUrl:""}),[error,setError]=useState(""),[busy,setBusy]=useState(false),[complete,setComplete]=useState(false);
+ const reload=useCallback(async()=>{try{const c=(await api("/consultations/"+encodeURIComponent(id))).consultation;setVisit(c);setForm({privateNotes:c.privateNotes||"",sharedNotes:c.sharedNotes||"",prescription:c.prescription||"",meetingUrl:c.meetingUrl||""});setError("")}catch(e){setError(e.message)}},[id]);
+ useEffect(()=>{const t=setTimeout(()=>void reload(),0);return()=>clearTimeout(t)},[reload]);
+ const change=k=>e=>setForm(f=>({...f,[k]:e.target.value}));
+ async function update(path,data){setBusy(true);try{await api("/consultations/"+id+"/"+path,jsonOptions("PATCH",data));toast.success("Visit updated");await reload();return true}catch(e){toast.error(e.message);return false}finally{setBusy(false)}}
+ async function finish(){setBusy(true);try{await api("/consultations/"+id+"/notes",jsonOptions("PATCH",{...form,meetingUrl:visit.mode==="online"?form.meetingUrl:""}));await api("/consultations/"+id+"/stage",jsonOptions("PATCH",{status:"completed"}));setComplete(false);toast.success("Visit completed");await reload()}catch(e){toast.error(e.message)}finally{setBusy(false)}}
+ return <section className="space-y-5"><Link href="/dashboard/operator/queue" className="font-bold text-primary">← Patient queue</Link><h1 className="text-3xl font-extrabold">Consultation record</h1>{error&&<p role="alert" className="text-rose-700">{error}</p>}{!visit&&!error&&<p role="status">Loading visit…</p>}{visit&&<>
+ <article className="rounded-3xl border bg-white p-5"><div className="flex flex-wrap items-start justify-between gap-3"><h2 className="text-2xl font-extrabold">{visit.patientName}</h2><span className="rounded-full bg-[#e4f2eb] px-3 py-1 text-sm font-bold capitalize text-primary">{visit.status}</span></div><p className="mt-2 text-sm text-slate-600">{niceDate(visit.date)} · {visit.startTime}–{visit.endTime} · {modes[visit.mode]}</p><h3 className="mt-4 text-sm font-bold">Reason for visit</h3><p className="mt-1 whitespace-pre-wrap break-words text-sm">{visit.symptoms||"Not provided"}</p><div className="mt-4 flex flex-wrap gap-2">{visit.status==="confirmed"&&visit.attendance!=="present"&&<Button disabled={busy} onClick={()=>update("attendance",{attendance:"present"})}>Mark present</Button>}{visit.status==="confirmed"&&visit.attendance==="present"&&<Button disabled={busy} onClick={()=>update("stage",{status:"in-progress"})}>Start consultation</Button>}<p className="self-center text-sm">Attendance: {visit.attendance}</p></div></article>
+ {visit.mode==="online"&&visit.status==="confirmed"&&<form onSubmit={e=>{e.preventDefault();void update("notes",{meetingUrl:form.meetingUrl})}} className="space-y-3 rounded-3xl border bg-white p-5"><Field label="HTTPS consultation meeting link" type="url" value={form.meetingUrl} onChange={change("meetingUrl")} hint="Use your own authorized conferencing link. CareSync does not host video calls."/><Button disabled={busy}>Save meeting link</Button></form>}
+ {["in-progress","completed"].includes(visit.status)&&<form onSubmit={e=>{e.preventDefault();void update("notes",{...form,meetingUrl:visit.mode==="online"?form.meetingUrl:""})}} className="grid gap-4 rounded-3xl border bg-white p-5"><h2 className="text-xl font-extrabold">Visit documentation</h2><p className="text-sm text-slate-600">Educational prototype: enter fictional test notes only. The application does not generate medical advice or medication.</p>{visit.mode==="online"&&visit.status==="in-progress"&&<Field label="HTTPS meeting link" type="url" value={form.meetingUrl} onChange={change("meetingUrl")}/>}<Field as="textarea" label="Private operator notes" rows={4} maxLength={4000} value={form.privateNotes} onChange={change("privateNotes")} disabled={visit.status==="completed"} hint="Never shared with patients."/><Field as="textarea" label="Patient-visible consultation summary" rows={4} maxLength={4000} value={form.sharedNotes} onChange={change("sharedNotes")} disabled={visit.status==="completed"}/><Field as="textarea" label="Specialist-entered prescription / instructions" rows={4} maxLength={4000} value={form.prescription} onChange={change("prescription")} disabled={visit.status==="completed"} hint="Published only after visit completion."/>
+ {visit.status==="in-progress"&&<div className="flex flex-wrap gap-3"><Button disabled={busy}>Save draft</Button><Button type="button" disabled={busy} onClick={()=>setComplete(true)}>Complete consultation</Button></div>}{visit.status==="completed"&&<p className="text-sm font-bold text-primary">Completed record — read-only.</p>}</form>}
+ <section className="rounded-3xl border bg-white p-5"><h2 className="text-xl font-extrabold">Previous visits with you</h2><p className="mt-1 text-sm text-slate-600">Only this patient’s completed appointments assigned to your account.</p>{!visit.history?.length&&<p className="mt-3 text-sm">No previous visits.</p>}{visit.history?.map(h=><article key={h.id} className="mt-3 rounded-2xl bg-background p-3"><p className="font-bold">{niceDate(h.date)}</p><p className="mt-1 whitespace-pre-wrap break-words text-sm">{h.symptoms||"No symptom note"}</p><p className="mt-2 whitespace-pre-wrap break-words text-sm">{h.sharedNotes||"No shared notes"}</p></article>)}</section></>}
+ <Dialog title="Complete consultation?" open={complete} onClose={()=>!busy&&setComplete(false)}><p className="mb-4 text-sm">Save these notes, publish the patient summary and prescription, and finalize this record. Private notes remain private.</p><Button disabled={busy} onClick={finish}>Confirm completion</Button></Dialog></section>
 }
